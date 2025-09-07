@@ -68,6 +68,9 @@ public class AppUsageActivity extends AppCompatActivity {
             themeController.getThemeManager().applyFullTheme(this);
         }
         
+        // Check if screen time limit has been reached
+        ScreenTimeUtils.getInstance(getApplication()).checkAndEnforceLimit(this);
+        
         // Trigger background data collection for up-to-date info
         appUsageController.triggerDataCollection();
         

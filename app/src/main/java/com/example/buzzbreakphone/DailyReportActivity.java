@@ -101,6 +101,7 @@ public class DailyReportActivity extends AppCompatActivity {
             }
             
             recyclerView.setAdapter(new DailyReportAdapter(rows));
+            recyclerView.setVisibility(View.VISIBLE);
         } else {
             // Show error or no data message
             showNoDataMessage(reportData.getErrorMessage());
@@ -158,13 +159,7 @@ public class DailyReportActivity extends AppCompatActivity {
             if (percentageView != null) {
                 // Calculate percentage
                 int percentage = (int) ((categoryTime * 100) / totalTime);
-                // Format time more compactly for screen fit
-                String timeString;
-                if (categoryTime < 60000) { // Less than a minute
-                    timeString = "00:00";
-                } else {
-                    timeString = android.text.format.DateUtils.formatElapsedTime(categoryTime / 1000);
-                }
+                String timeString = android.text.format.DateUtils.formatElapsedTime(categoryTime / 1000);
                 percentageView.setText(percentage + "%\n" + timeString);
             }
         }
@@ -197,6 +192,7 @@ public class DailyReportActivity extends AppCompatActivity {
         }
         dataSet.setColors(colors);
         dataSet.setValueTextColor(Color.WHITE);
+        dataSet.setValueTextSize(10f);
         
         // Create BarData and set it to the chart
         BarData barData = new BarData(dataSet);
@@ -208,20 +204,26 @@ public class DailyReportActivity extends AppCompatActivity {
         barChart.getXAxis().setTextColor(Color.WHITE);
         barChart.getAxisLeft().setTextColor(Color.WHITE);
         barChart.getAxisRight().setTextColor(Color.WHITE);
+        barChart.getXAxis().setDrawGridLines(true);
+        barChart.getXAxis().setGridColor(Color.parseColor("#33FFFFFF")); // Semi-transparent white
+        barChart.getAxisLeft().setDrawGridLines(true);
+        barChart.getAxisLeft().setGridColor(Color.parseColor("#33FFFFFF"));
+        barChart.setDrawGridBackground(false);
         barChart.animateY(1000);
         barChart.invalidate(); // refresh
     }
     
     private void showNoDataMessage(String message) {
-        List<DailyReportModel.ReportRow> rows = new ArrayList<>();
-        rows.add(new DailyReportModel.ReportRow(message, "", 0, 0));
-        recyclerView.setAdapter(new DailyReportAdapter(rows));
-        
         // Hide the chart and other UI elements when there's no data
         barChart.setVisibility(View.GONE);
         screenTimeText.setText("No screen time data available");
         reportStatusText.setText("Please check your usage permissions");
         additionalDetailsText.setVisibility(View.GONE);
+        
+        // Create a simple adapter with the error message
+        List<DailyReportModel.ReportRow> rows = new ArrayList<>();
+        rows.add(new DailyReportModel.ReportRow(message, "", 0, 0));
+        recyclerView.setAdapter(new DailyReportAdapter(rows));
     }
 
     @Override

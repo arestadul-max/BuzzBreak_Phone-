@@ -54,6 +54,10 @@ public class MainActivity extends AppCompatActivity {
         View tipsBtn = findViewById(R.id.btn_tips);
         View reportBtn = findViewById(R.id.btn_daily_report);
         View settingsBtn = findViewById(R.id.btn_settings);
+        View screenTimeLimiterBtn = findViewById(R.id.btn_screen_time_limiter);
+        View detoxChallengeBtn = findViewById(R.id.btn_detox_challenge);
+        View rewardSystemBtn = findViewById(R.id.btn_reward_system);
+        View calmModeBtn = findViewById(R.id.btn_calm_mode);
 
         usageBtn.setOnClickListener(v -> startActivity(new Intent(this, AppUsageActivity.class)));
         breakBtn.setOnClickListener(v -> startActivity(new Intent(this, BreakActivity.class)));
@@ -61,6 +65,10 @@ public class MainActivity extends AppCompatActivity {
         tipsBtn.setOnClickListener(v -> startActivity(new Intent(this, TipsActivity.class)));
         reportBtn.setOnClickListener(v -> startActivity(new Intent(this, DailyReportActivity.class)));
         settingsBtn.setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
+        screenTimeLimiterBtn.setOnClickListener(v -> startActivity(new Intent(this, ScreenTimeLimiterActivity.class)));
+        detoxChallengeBtn.setOnClickListener(v -> startActivity(new Intent(this, DetoxChallengeActivity.class)));
+        rewardSystemBtn.setOnClickListener(v -> startActivity(new Intent(this, RewardActivity.class)));
+        calmModeBtn.setOnClickListener(v -> startActivity(new Intent(this, CalmModeSettingsActivity.class)));
     }
 
     private void requestNotificationPermissionIfNeeded() {
@@ -93,6 +101,9 @@ public class MainActivity extends AppCompatActivity {
         super.onResume();
         // Reapply theme when returning to the activity (e.g., from settings)
         applyCurrentTheme();
+        
+        // Check if screen time limit has been reached
+        ScreenTimeUtils.getInstance(getApplication()).checkAndEnforceLimit(this);
     }
     
     @Override

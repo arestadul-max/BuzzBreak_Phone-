@@ -48,7 +48,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:columnCount="2"
-        android:rowCount="3"
+        android:rowCount="6"
         android:alignmentMode="alignBounds"
         android:useDefaultMargins="false"
         android:layout_marginHorizontal="8dp">
@@ -244,6 +244,138 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Settings"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:gravity="center"/>
+                
+        </LinearLayout>
+
+        <!-- Screen Time Limiter Card -->
+        <LinearLayout
+            android:id="@+id/btn_screen_time_limiter"
+            android:layout_width="0dp"
+            android:layout_height="120dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/dark_card_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:elevation="2dp">
+            
+            <TextView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:text="⏰"
+                android:gravity="center"
+                android:textSize="24sp"
+                android:layout_marginBottom="8dp"/>
+            
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Time Limiter"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:gravity="center"/>
+                
+        </LinearLayout>
+
+        <!-- Detox Challenge Card -->
+        <LinearLayout
+            android:id="@+id/btn_detox_challenge"
+            android:layout_width="0dp"
+            android:layout_height="120dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/dark_card_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:elevation="2dp">
+            
+            <TextView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:text="🏆"
+                android:gravity="center"
+                android:textSize="24sp"
+                android:layout_marginBottom="8dp"/>
+            
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Detox Challenge"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:gravity="center"/>
+                
+        </LinearLayout>
+
+        <!-- Reward System Card -->
+        <LinearLayout
+            android:id="@+id/btn_reward_system"
+            android:layout_width="0dp"
+            android:layout_height="120dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/dark_card_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:elevation="2dp">
+            
+            <TextView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:text="🎁"
+                android:gravity="center"
+                android:textSize="24sp"
+                android:layout_marginBottom="8dp"/>
+            
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Rewards"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:gravity="center"/>
+                
+        </LinearLayout>
+
+        <!-- Calm Mode Card -->
+        <LinearLayout
+            android:id="@+id/btn_calm_mode"
+            android:layout_width="0dp"
+            android:layout_height="120dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="6dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/dark_card_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:elevation="2dp">
+            
+            <TextView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:text="🧘"
+                android:gravity="center"
+                android:textSize="24sp"
+                android:layout_marginBottom="8dp"/>
+            
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Calm Mode"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 android:textColor="#FFFFFF"

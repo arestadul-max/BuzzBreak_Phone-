@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Calm Mode Dark Theme -->
+    <style name="CalmModeDarkTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/dark_navy_background</item>
+        <item name="android:textColorPrimary">@color/white</item>
+        <item name="android:textColorSecondary">#B0B0B0</item>
+        <item name="colorPrimary">@color/midnight_gradient_start</item>
+        <item name="colorPrimaryDark">@color/dark_navy_background</item>
+        <item name="colorAccent">@color/midnight_gradient_end</item>
+        
+        <!-- Status bar and navigation bar colors -->
+        <item name="android:statusBarColor">@color/dark_navy_background</item>
+        <item name="android:navigationBarColor">@color/dark_navy_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

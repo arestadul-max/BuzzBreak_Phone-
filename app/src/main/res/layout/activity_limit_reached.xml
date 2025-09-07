@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="@color/navy_background"
+    tools:context=".LimitReachedActivity">
+
+    <!-- Main Content Container -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:maxWidth="400dp"
+        android:gravity="center"
+        android:padding="24dp"
+        android:background="@drawable/dark_card_bg"
+        android:elevation="4dp">
+
+        <!-- Icon -->
+        <TextView
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:text="⏰"
+            android:gravity="center"
+            android:textSize="48sp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Daily Limit Reached"
+            android:textStyle="bold"
+            android:textSize="20sp"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Message -->
+        <TextView
+            android:id="@+id/text_message"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="You've reached your daily screen time limit. Take a break and recharge!"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:textColor="#CCCCCC"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/button_return_home"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Return Home"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:padding="12dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/darker_card_bg"
+                android:textColor="#FFFFFF"
+                android:elevation="2dp"/>
+
+            <Button
+                android:id="@+id/button_snooze"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Snooze (5 min)"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:padding="12dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/darker_card_bg"
+                android:textColor="#FFFFFF"
+                android:elevation="2dp"/>
+
+            <Button
+                android:id="@+id/button_calm_mode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Calm Mode"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:padding="12dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/darker_card_bg"
+                android:textColor="#FFFFFF"
+                android:elevation="2dp"/>
+
+            <Button
+                android:id="@+id/button_cancel_limiter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cancel Limiter"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:padding="12dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/darker_card_bg"
+                android:textColor="#FFFFFF"
+                android:elevation="2dp"/>
+
+            <Button
+                android:id="@+id/button_learn_more"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Learn More"
+                android:textSize="14sp"
+                android:padding="12dp"
+                android:background="@drawable/darker_card_bg"
+                android:textColor="#FFFFFF"
+                android:elevation="2dp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

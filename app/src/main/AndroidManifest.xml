@@ -11,6 +11,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
     <application
+        android:name=".BuzzBreakApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -38,9 +39,26 @@
         <activity android:name=".TipsActivity" />
         <activity android:name=".DailyReportActivity" />
         <activity android:name=".SettingsActivity" />
+        <activity android:name=".ScreenTimeLimiterActivity" />
+        <activity android:name=".LimitReachedActivity"
+            android:launchMode="singleTask"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.BuzzBreakPhone.Dialog" />
+        <activity android:name=".DetoxChallengeActivity" />
+        <activity android:name=".RewardActivity" />
+        <activity android:name=".CalmModeSettingsActivity" />
+        <activity android:name=".CalmModeActivity"
+            android:launchMode="singleTask"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.BuzzBreakPhone.Dialog" />
 
         <!-- Background service for usage data collection -->
         <service android:name=".UsageStatsService"
+            android:enabled="true"
+            android:exported="false" />
+            
+        <!-- Background service for screen time tracking -->
+        <service android:name=".ScreenTimeTrackerService"
             android:enabled="true"
             android:exported="false" />
 

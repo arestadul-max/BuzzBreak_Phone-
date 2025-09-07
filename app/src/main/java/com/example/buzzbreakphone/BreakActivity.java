@@ -1,5 +1,7 @@
 package com.example.buzzbreakphone;
 
+import android.os.Handler;
+
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.view.MenuItem;
@@ -66,6 +68,13 @@ public class BreakActivity extends AppCompatActivity {
         // Load saved settings
         loadSavedSettings();
         updateTimerDisplay();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Check if screen time limit has been reached
+        ScreenTimeUtils.getInstance(getApplication()).checkAndEnforceLimit(this);
     }
 
     private void initializeViews() {
@@ -199,6 +208,14 @@ public class BreakActivity extends AppCompatActivity {
                 
                 // Show notification when timer completes
                 NotificationUtils.showBreakNotification(BreakActivity.this, message);
+                
+                // Automatically start break session after focus session ends
+                if (isFocusMode) {
+                    // Small delay before starting break
+                    new Handler().postDelayed(() -> {
+                        startBreakTimer();
+                    }, 1000); // 1 second delay
+                }
             }
         }.start();
         

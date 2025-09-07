@@ -16,6 +16,16 @@
 
     <style name="Theme.BuzzBreakPhone" parent="Base.Theme.BuzzBreakPhone" />
     
+    <!-- Dialog theme for limit reached activity -->
+    <style name="Theme.BuzzBreakPhone.Dialog" parent="Theme.BuzzBreakPhone">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
+    </style>
+    
     <!-- Modern Navigation Toolbar Style -->
     <style name="ModernToolbarStyle" parent="Widget.Material3.Toolbar">
         <item name="android:background">@drawable/modern_nav_bg</item>
